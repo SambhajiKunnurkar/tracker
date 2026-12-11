@@ -94,7 +94,16 @@ The app will start on `http://localhost:5173` and proxy `/api` requests to `http
    - `JWT_EXPIRES_IN=7d`
    - `CLIENT_URL=<your-vercel-production-url>` (comma-separated if multiple origins)
 
-### 3. Frontend → Vercel
+### 3. Frontend → Vercel or Netlify
+
+#### Option A: Netlify
+1. Import this repository in Netlify.
+2. Set **Base directory** to `frontend`, **Build command** to `npm run build`, and **Publish directory** to `frontend/dist` (or `dist` if Netlify auto-prefixes the base directory).
+3. Configure environment variable:
+   - `VITE_API_URL=https://<your-render-service>.onrender.com/api`
+4. `frontend/public/_redirects` handles React Router SPA rewrites automatically.
+
+#### Option B: Vercel
 1. Import this repository in Vercel.
 2. Set Root Directory to `frontend` (Framework Preset: `Vite`).
 3. Configure environment variable:

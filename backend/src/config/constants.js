@@ -3,6 +3,7 @@ export const SOURCES = [
   'Naukri',
   'Indeed',
   'Company Website',
+  'Tap Academy',
   'Referral',
   'Other',
 ];
